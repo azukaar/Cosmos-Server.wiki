@@ -1,4 +1,4 @@
-```json
+```
 {
   // Log level: DEBUG INFO WARNING ERROR
 
@@ -52,7 +52,7 @@ AUTH_PUBLIC_KEY
 
 The settings for the proxy are a list of routes that follow this model:
 
-```json
+```
 {
     "target": string,
     "Routing": {
