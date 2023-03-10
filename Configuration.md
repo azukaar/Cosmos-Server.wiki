@@ -88,9 +88,49 @@ The settings for the proxy are a list of routes that follow this model:
 Here's an example:
 
 ```
+{
+  "LoggingLevel": "DEBUG",
+  "HTTPConfig": {
+    "TLSCert": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
+    "TLSKey": "-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----\n",
+    "AuthPrivateKey": "-----BEGIN PRIVATE KEY-----\...\n-----END PRIVATE KEY-----\n",
+    "AuthPublicKey": "-----BEGIN PUBLIC KEY-----\...=\n-----END PUBLIC KEY-----\n",
+    "GenerateMissingTLSCert": true,
+    "GenerateMissingAuthCert": true,
+    "HTTPPort": "80",
+    "HTTPSPort": "443",
+    "ProxyConfig": {
+      "Routes": [
+        {
           "Routing": {
+            "UseHost": false,
+            "Host": "",
             "UsePathPrefix": true,
             "PathPrefix": "/proxy",
+            "Timeout": 0,
+            "ThrottlePerMinute": 0,
+            "SPAMode": false,
+            "CORSOrigin": ""
           },
           "Target": "https://google.com"
+        },
+        {
+          "Routing": {
+            "UseHost": false,
+            "Host": "",
+            "UsePathPrefix": true,
+            "PathPrefix": "/server",
+            "Timeout": 0,
+            "ThrottlePerMinute": 0,
+            "SPAMode": false,
+            "CORSOrigin": ""
+          },
+          "Target": "http://localhost:3000"
+        }
+      ]
+    },
+    "Hostname": "localhost"
+  }
+}
+
 ```
