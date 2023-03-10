@@ -1,3 +1,4 @@
+# Configuration File
 
 Example Config:
 
@@ -85,21 +86,6 @@ Example Config:
 
 ```
 
-You can overwrite the settings with ENV Variables
-
-```
-CONFIG_FILE
-LOG_LEVEL
-HTTP_PORT
-HTTPS_PORT
-HOSTNAME
-GENERATE_MISSING_TLS_CERT
-GENERATE_MISSING_AUTH_CERT
-TLS_CERT
-TLS_KEY
-AUTH_PRIV_KEY
-AUTH_PUBLIC_KEY
-```
 
 The settings for the proxy are a list of routes that follow this model:
 
@@ -134,4 +120,23 @@ The settings for the proxy are a list of routes that follow this model:
 	CORSOrigin string
     }
 }
+```
+
+# Env Variables
+
+
+You can overwrite the settings with ENV Variables
+
+```
+CONFIG_FILE
+LOG_LEVEL
+HTTP_PORT
+HTTPS_PORT
+HOSTNAME
+GENERATE_MISSING_TLS_CERT
+GENERATE_MISSING_AUTH_CERT
+TLS_CERT
+TLS_KEY
+AUTH_PRIV_KEY
+AUTH_PUBLIC_KEY
 ```
