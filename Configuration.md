@@ -37,6 +37,7 @@
 You can overwrite the settings with ENV Variables
 
 ```
+CONFIG_FILE
 LOG_LEVEL
 HTTP_PORT
 HTTPS_PORT
