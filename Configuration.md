@@ -87,7 +87,7 @@ The settings for the proxy are a list of routes that follow this model:
 
 Here's an example:
 
-```
+```json
 {
   "LoggingLevel": "DEBUG",
   "HTTPConfig": {
