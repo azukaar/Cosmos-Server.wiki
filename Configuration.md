@@ -4,85 +4,43 @@ Example Config:
 
 ```json
 {
-  "LoggingLevel": "DEBUG",
+  "LoggingLevel": "INFO",
+  "MongoDB": "mongodb+srv://admin:123@localhost:2707",
   "HTTPConfig": {
-    "TLSCert": "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n",
-    "TLSKey": "-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----\n",
-    "AuthPrivateKey": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n",
-    "AuthPublicKey": "-----BEGIN PUBLIC KEY-----\n...=\n-----END PUBLIC KEY-----\n",
-    "GenerateMissingTLSCert": true,
+    "TLSCert": "-----BEGIN CERTIFICATE-----\nMIIDVDCCAjy....suLvi4vwSPVvDgitwA==\n-----END CERTIFICATE-----\n",
+    "TLSKey": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEArXof.....ueIAaco9gK0zjl\n-----END RSA PRIVATE KEY-----\n",
+    "AuthPrivateKey": "-----BEGIN PRIVATE KEY-----.....\n-----END PRIVATE KEY-----\n",
+    "AuthPublicKey": "-----BEGIN PUBLIC KEY-----../V8dCG1vn0S4YD4=\n-----END PUBLIC KEY-----\n",
     "GenerateMissingAuthCert": true,
-    "HTTPPort": "80",
-    "HTTPSPort": "443",
+    "HTTPSCertificateMode": "PROVIDED",
+    "HTTPPort": "8080",
+    "HTTPSPort": "8443",
     "ProxyConfig": {
       "Routes": [
         {
-          "Routing": {
-            "UseHost": false,
-            "Host": "",
-            "UsePathPrefix": true,
-            "PathPrefix": "/proxy",
-            "Timeout": 0,
-            "ThrottlePerMinute": 0,
-            "SPAMode": false,
-            "CORSOrigin": ""
-          },
-          "Target": "https://google.com"
-        },
-        {
-          "Routing": {
-            "UseHost": false,
-            "Host": "",
-            "UsePathPrefix": true,
-            "PathPrefix": "/server",
-            "Timeout": 0,
-            "ThrottlePerMinute": 0,
-            "SPAMode": false,
-            "CORSOrigin": ""
-          },
-          "Target": "http://localhost:3000"
+          "Name": "Jellyfin",
+          "Description": "Expose Jellyfin to the internet",
+          "UseHost": false,
+          "Host": "",
+          "UsePathPrefix": true,
+          "PathPrefix": "/jf",
+          "Timeout": 30000,
+          "ThrottlePerMinute": 100,
+          "CORSOrigin": "",
+          "StripPathPrefix": false,
+          "AuthEnabled": false,
+          "Target": "http://jellyfin:8096",
+          "Mode": "SERVAPP"
         }
       ]
     },
-    "Hostname": "localhost"
-  }
+    "Hostname": "localhost",
+    "SSLEmail": ""
+  },
+  "DisableUserManagement": false,
+  "NewInstall": false
 }
 
-```
-
-```
-{
-  // Log level: DEBUG INFO WARNING ERROR
-
-  "LoggingLevel": "INFO",
-
-  "HTTPConfig": {
-
-    // TLS Certificate for HTTPS. If you leave empty, and set GenerateMissingTLSCert to true, cosmos will self-sign a certificate locally (not recommended).
-
-    "GenerateMissingTLSCert": true,
-    "TLSCert": "-----BEGIN CERTIFICATE-----\n....\n-----END CERTIFICATE-----\n",
-    "TLSKey": "-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----\n",
-
-    // ed2259 certificate for authentication. If you leave empty, and set GenerateMissingAuthCertto true, cosmos will generate a certificate locally. Unlike HTTPS certificate, this is in fact recommended (unless you want to set the certificate in the env var which is better).
-
-    "GenerateMissingAuthCert": true,
-    "AuthPrivateKey": "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n",
-    "AuthPublicKey": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----\n",
-
-   // server ports and hostname
-
-    "HTTPPort": "80",
-    "HTTPSPort": "443",
-    "Hostname": "0.0.0.0",
-
-   // settings for proxy
-
-    "ProxyConfig": {
-      "Routes": []
-    },
-  }
-}
 
 ```
 
@@ -111,9 +69,9 @@ The settings for the proxy are a list of routes that follow this model:
 
 	ThrottlePerMinute int
 
-// whether it is a static folder, and whether it is an SPA (default:false) 
+// What do you want to serve: SPA, STATIC, PROXY, REDIRECT, SERVAPP (a docker container)
 
-	SPAMode bool
+	Mode string
 
 // customize the CORS reply (you shouldn't need to do that, cosmos computes it automatically)
 
@@ -128,15 +86,15 @@ The settings for the proxy are a list of routes that follow this model:
 You can overwrite the settings with ENV Variables
 
 ```
-CONFIG_FILE
-LOG_LEVEL
-HTTP_PORT
-HTTPS_PORT
-HOSTNAME
-GENERATE_MISSING_TLS_CERT
-GENERATE_MISSING_AUTH_CERT
-TLS_CERT
-TLS_KEY
-AUTH_PRIV_KEY
-AUTH_PUBLIC_KEY
+COSMOS_HTTP_PORT
+COSMOS_HTTPS_PORT
+COSMOS_HOSTNAME
+COSMOS_HTTPS_MODE
+COSMOS_GENERATE_MISSING_AUTH_CERT
+COSMOS_TLS_CERT
+COSMOS_TLS_KEY
+COSMOS_AUTH_PRIV_KEY
+COSMOS_AUTH_PUBLIC_KEY
+COSMOS_LOG_LEVEL
+COSMOS_MONGODB
 ```
